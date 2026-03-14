@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mpano Jabo Carmelo - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #000;
+        }
+
+        /* ===== PROFESSIONAL NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(15px);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #2ECC71 0%, #FFD700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            letter-spacing: 2px;
+        }
+
+        .logo:hover {
+            transform: scale(1.1) rotate(2deg);
+            filter: drop-shadow(0 0 10px rgba(46, 204, 113, 0.5));
+        }
+
+        .nav-container {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #ADD8E6;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 0;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #2ECC71 0%, #FFD700 100%);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #FFD700 0%, #2ECC71 100%);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: #2ECC71;
+            transform: translateY(-3px);
+            text-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: #2ECC71;
+        }
+
+        .nav-links a.active::before {
+            width: 100%;
+        }
+
+        /* ===== FEEDBACK BUTTON ===== */
+        .feedback-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%);
+            color: #1a5f3f;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .feedback-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        /* ===== FEEDBACK MODAL ===== */
+        .feedback-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .feedback-content {
+            background: white;
+            margin: 10% auto;
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback-content h2 {
+            color: #1a5f3f;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .feedback-content p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .feedback-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .feedback-form input,
+        .feedback-form textarea {
+            padding: 12px 15px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-form input:focus,
+        .feedback-form textarea:focus {
+            outline: none;
+            border-color: #2ECC71;
+            box-shadow: 0 0 10px rgba(46, 204, 113, 0.2);
+        }
+
+        .feedback-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .feedback-form button {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .feedback-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(46, 204, 113, 0.4);
+        }
+
+        .feedback-form button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .close-feedback {
+            color: #999;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-feedback:hover {
+            color: #1a5f3f;
+        }
+
+        .feedback-success {
+            display: none;
+            color: #2ECC71;
+            text-align: center;
+            padding: 20px;
+            background: #E8F8F5;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .feedback-error {
+            display: none;
+            color: #C92A2A;
+            text-align: center;
+            padding: 20px;
+            background: #FFE8E8;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #E0E0E0;
+            border-top: 4px solid #2ECC71;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ===== HERO SECTION (Planetoño Style) ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FFD700 0%, #FFC700 25%, #87CEEB 50%, #ADD8E6 75%, #2ECC71 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 8s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(46, 204, 113, 0.15);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+            animation: float 10s ease-in-out infinite reverse;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(40px) translateX(20px); }
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            width: 90%;
+            gap: 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-photo {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-frame {
+            width: 350px;
+            height: 350px;
+            position: relative;
+            animation: photoFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes photoFloat {
+            0%, 100% {
+                transform: translateY(0px) perspective(1000px) rotateY(0deg) rotateX(0deg);
+            }
+            25% {
+                transform: translateY(-30px) perspective(1000px) rotateY(15deg) rotateX(-5deg);
+            }
+            50% {
+                transform: translateY(-60px) perspective(1000px) rotateY(0deg) rotateX(0deg);
+            }
+            75% {
+                transform: translateY(-30px) perspective(1000px) rotateY(-15deg) rotateX(5deg);
+            }
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            border: 8px solid #2ECC71;
+            object-fit: cover;
+            box-shadow: 0 30px 80px rgba(46, 204, 113, 0.5),
+                        0 0 60px rgba(255, 215, 0, 0.3);
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+        }
+
+        .hero-text {
+            flex: 1;
+            z-index: 10;
+        }
+
+        .hero-text h1 {
+            font-size: 72px;
+            font-weight: 900;
+            color: #1a5f3f;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0px rgba(255, 215, 0, 0.5),
+                         6px 6px 0px rgba(46, 204, 113, 0.3);
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-text .subtitle {
+            font-size: 28px;
+            color: #2ECC71;
+            font-weight: 700;
+            margin-bottom: 30px;
+            animation: slideInLeft 1.2s ease-out;
+        }
+
+        .hero-text .description {
+            font-size: 20px;
+            color: #1a5f3f;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 500px;
+            animation: slideInLeft 1.4s ease-out;
+            font-weight: 500;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(46, 204, 113, 0.4);
+            transition: all 0.3s ease;
+            animation: slideInLeft 1.6s ease-out;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(46, 204, 113, 0.6);
+        }
+
+        .floating-words {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .word {
+            position: absolute;
+            font-size: 24px;
+            font-weight: bold;
+            opacity: 0.15;
+            color: #1a5f3f;
+            animation: wordFloat 8s ease-in-out infinite;
+        }
+
+        .word:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            font-size: 32px;
+        }
+
+        .word:nth-child(2) {
+            top: 20%;
+            right: 10%;
+            animation-delay: 1s;
+            font-size: 28px;
+        }
+
+        .word:nth-child(3) {
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 2s;
+            font-size: 26px;
+        }
+
+        .word:nth-child(4) {
+            bottom: 10%;
+            right: 5%;
+            animation-delay: 3s;
+            font-size: 30px;
+        }
+
+        @keyframes wordFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-50px) rotate(5deg);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(20px); }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: #1a5f3f;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #E8F8F5 0%, #D5F4E6 50%, #C8F0DD 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 40px;
+        }
+
+        .about::before {
+            content: '🌿';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.1;
+            top: 5%;
+            left: 5%;
+            animation: sway 4s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .about::after {
+            content: '🌸';
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.1;
+            bottom: 10%;
+            right: 5%;
+            animation: sway 5s ease-in-out infinite reverse;
+            z-index: 1;
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: rotate(0deg) translateX(0);
+            }
+            50% {
+                transform: rotate(5deg) translateX(20px);
+            }
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            width: 100%;
+            gap: 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .about-img {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-img img {
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            border: 5px solid #2ECC71;
+            object-fit: cover;
+            box-shadow: 0 20px 50px rgba(46, 204, 113, 0.3);
+            transition: transform 0.3s ease;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .about-img img:hover {
+            transform: perspective(1000px) rotateY(10deg) rotateX(-5deg) scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+            z-index: 10;
+        }
+
+        .about-text h2 {
+            font-size: 56px;
+            color: #1a5f3f;
+            margin-bottom: 30px;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .about-text p {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            animation: slideInRight 1s ease-out;
+        }
+
+        .about-text p:nth-of-type(2) {
+            animation-delay: 0.2s;
+        }
+
+        .about-text p:nth-of-type(3) {
+            animation-delay: 0.4s;
+        }
+
+        /* ===== SKILLS SECTION WITH VIDEO BACKGROUND ===== */
+        .skills {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #F0F8FF 0%, #E6F3FF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 40px;
+        }
+
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .skills-container {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .skills h2 {
+            font-size: 56px;
+            color: #1a5f3f;
+            text-align: center;
+            margin-bottom: 60px;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 5px solid #2ECC71;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: slideInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(46, 204, 113, 0.1), transparent);
+            transition: left 0.5s ease;
+            z-index: 0;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .skill-card:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(46, 204, 113, 0.2);
+            border-left: 5px solid #ADD8E6;
+        }
+
+        .skill-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card h3 {
+            font-size: 24px;
+            color: #1a5f3f;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-level {
+            margin-top: 20px;
+            text-align: left;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-level label {
+            display: block;
+            font-size: 12px;
+            color: #1a5f3f;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #E0E0E0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2ECC71 0%, #27AE60 100%);
+            border-radius: 10px;
+            animation: fillBar 1.5s ease-out forwards;
+        }
+
+        @keyframes fillBar {
+            from {
+                width: 0;
+            }
+            to {
+                width: var(--width);
+            }
+        }
+
+        /* ===== PROJECTS SECTION ===== */
+        .projects {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FFF8DC 0%, #FFE4B5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 40px;
+        }
+
+        .projects-container {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .projects h2 {
+            font-size: 56px;
+            color: #1a5f3f;
+            text-align: center;
+            margin-bottom: 60px;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: slideInUp 0.8s ease-out;
+            position: relative;
+        }
+
+        .project-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .project-card:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(46, 204, 113, 0.3);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+            padding: 30px;
+            color: white;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .project-header h3 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .project-body {
+            padding: 30px;
+        }
+
+        .project-body p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .project-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .project-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(46, 204, 113, 0.4);
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #F5E6FF 0%, #E6D9FF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 40px;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .contact h2 {
+            font-size: 56px;
+            color: #1a5f3f;
+            text-align: center;
+            margin-bottom: 60px;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .contact-item:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .contact-item:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(46, 204, 113, 0.2);
+        }
+
+        .contact-item h3 {
+            font-size: 20px;
+            color: #1a5f3f;
+            margin-bottom: 15px;
+        }
+
+        .contact-item p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* ===== GAME SECTION ===== */
+        .game {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FFE4E1 0%, #FFD4D4 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 40px;
+        }
+
+        .game h2 {
+            font-size: 56px;
+            color: #1a5f3f;
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        #gameCanvas {
+            border: 5px solid #2ECC71;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 20px 60px rgba(46, 204, 113, 0.3);
+            animation: slideInUp 0.8s ease-out;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .game-instructions {
+            margin-top: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: slideInUp 1s ease-out;
+        }
+
+        .game-instructions p {
+            color: #1a5f3f;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 15px 30px;
+            }
+
+            .nav-container {
+                gap: 30px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .hero-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .hero-text h1 {
+                font-size: 48px;
+            }
+
+            .hero-text .subtitle {
+                font-size: 22px;
+            }
+
+            .photo-frame {
+                width: 280px;
+                height: 280px;
+            }
+
+            .about-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .about-text h2 {
+                font-size: 40px;
+            }
+
+            .about-img img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .skills h2,
+            .projects h2,
+            .contact h2,
+            .game h2 {
+                font-size: 40px;
+            }
+
+            .skills-grid,
+            .projects-grid,
+            .contact-info {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                width: 100%;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .feedback-btn {
+                width: 100%;
+            }
+
+            .hero {
+                margin-top: 200px;
+            }
+
+            .hero-container {
+                width: 100%;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .hero-text .subtitle {
+                font-size: 18px;
+            }
+
+            .hero-text .description {
+                font-size: 16px;
+            }
+
+            .photo-frame {
+                width: 220px;
+                height: 220px;
+            }
+
+            .word {
+                display: none;
+            }
+
+            .about,
+            .skills,
+            .projects,
+            .contact,
+            .game {
+                padding: 40px 20px;
+            }
+
+            .about-text h2,
+            .skills h2,
+            .projects h2,
+            .contact h2,
+            .game h2 {
+                font-size: 32px;
+            }
+
+            .about-text p {
+                font-size: 16px;
+            }
+
+            .about-img img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .skills-grid,
+            .projects-grid,
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            #gameCanvas {
+                width: 100%;
+                height: auto;
+            }
+
+            .feedback-content {
+                width: 95%;
+                margin: 50% auto;
+            }
+        }
+
+        /* Hide sections by default */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <!-- AUDIO PLAYER (Background Music) -->
+    <audio id="bgMusic" autoplay loop style="display: none;">
+        <source src="https://fcsqbqyomghwjhlnmvgn.supabase.co/storage/v1/object/public/attachments/7f1883aa-a2f1-40e5-874a-2b1083c0baff.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PROFESSIONAL NAVIGATION -->
+    <nav>
+        <a href="#" class="logo" onclick="showSection('home')">🚀 MPANO</a>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('about')">About</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('skills')">Skills</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('projects')">Projects</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('contact')">Contact</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('game')">Game</a></li>
+            </ul>
+            <button class="feedback-btn" onclick="openFeedback()">💬 Feedback</button>
+        </div>
+    </nav>
+
+    <!-- FEEDBACK MODAL -->
+    <div id="feedbackModal" class="feedback-modal">
+        <div class="feedback-content">
+            <span class="close-feedback" onclick="closeFeedback()">&times;</span>
+            <h2>📝 Send Feedback</h2>
+            <p>We'd love to hear your thoughts! Send us your feedback directly.</p>
+            <div class="feedback-error" id="feedbackError"></div>
+            <div class="feedback-success" id="feedbackSuccess">✅ Feedback sent successfully to mpano.carmelo31@ntare-louisenlund.org!</div>
+            <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner"></div>
+                <p style="margin-top: 15px; color: #666;">Sending your feedback...</p>
+            </div>
+            <form class="feedback-form" id="feedbackForm">
+                <input type="text" id="feedbackName" placeholder="Your Name" required>
+                <input type="email" id="feedbackEmail" placeholder="Your Email (e.g., name@example.com)" required>
+                <textarea id="feedbackMessage" placeholder="Your Feedback..." required></textarea>
+                <button type="submit">Send Feedback 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== HOME SECTION ===== -->
+    <section id="home" class="hero section active">
+        <div class="floating-words">
+            <div class="word">✨ Creative</div>
+            <div class="word">🚀 Developer</div>
+            <div class="word">💡 Innovator</div>
+            <div class="word">🎯 Passionate</div>
+        </div>
+
+        <div class="hero-container">
+            <div class="hero-photo">
+                <div class="photo-frame">
+                    <img src="https://i.imgur.com/uicOtPp.jpeg" alt="Mpano Jabo Carmelo">
+                </div>
+            </div>
+
+            <div class="hero-text">
+                <h1>MPANO JABO CARMELO</h1>
+                <p class="subtitle">Meet Me</p>
+                <p class="description">
+                    I am Carmelo, a chill dude at Ntare-Louisenlund, who likes exploring many new things. 
+                    Web developer, tech enthusiast, and lifelong learner passionate about building amazing digital experiences.
+                </p>
+                <button class="cta-button" onclick="showSection('about')">Learn More 🚀</button>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="about section">
+        <div class="about-container">
+            <div class="about-img">
+                <img src="https://i.imgur.com/uicOtPp.jpeg" alt="Mpano Jabo Carmelo">
+            </div>
+
+            <div class="about-text">
+                <h2>👨‍🎓 About Me</h2>
+                <p>
+                    I am Mpano Jabo Carmelo, a Grade 7 student and scholarship recipient at Ntare-Louisenlund School. 
+                    I am deeply interested in technology, programming, and problem-solving. My passion drives me to explore 
+                    new ideas and push the boundaries of what's possible in the digital world.
+                </p>
+                <p>
+                    My main focus is web development, where I enjoy building websites that combine clean design with useful functionality. 
+                    I started learning HTML, CSS, and JavaScript to understand how the internet works and how digital products are created from scratch. 
+                    Every line of code is a step towards mastering my craft.
+                </p>
+                <p>
+                    I spend time experimenting with code, improving my logical thinking, and studying how professional websites are structured. 
+                    My long-term goal is to become a skilled developer capable of building platforms that solve real problems and help people. 
+                    I believe in continuous learning and growth.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS SECTION WITH VIDEO BACKGROUND ===== -->
+    <section id="skills" class="skills section">
+        <iframe 
+            class="video-background" 
+            src="https://www.youtube.com/embed/Ikga3m0OVIc?si=JOtO3bCGy9pqQAot&autoplay=1&mute=1&loop=1&playlist=Ikga3m0OVIc" 
+            frameborder="0" 
+            allow="autoplay; encrypted-media" 
+            allowfullscreen>
+        </iframe>
+
+        <div class="skills-container">
+            <h2>💪 My Skills</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">📝</div>
+                    <h3>HTML</h3>
+                    <p>Writing semantic and well-structured markup to build the foundation of modern websites.</p>
+                    <div class="skill-level">
+                        <label>Proficiency</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="--width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3>CSS</h3>
+                    <p>Designing responsive layouts, improving visual appearance, and creating clean user interfaces.</p>
+                    <div class="skill-level">
+                        <label>Proficiency</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="--width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">⚡</div>
+                    <h3>JavaScript</h3>
+                    <p>Learning to add interactivity, logic, and dynamic behavior to web pages.</p>
+                    <div class="skill-level">
+                        <label>Proficiency</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="--width: 70%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section id="projects" class="projects section">
+        <div class="projects-container">
+            <h2>🎯 My Projects</h2>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Portfolio Website</h3>
+                    </div>
+                    <div class="project-body">
+                        <p>A personal portfolio website designed to present my skills, projects, and growth as a young developer. Built with HTML and CSS while focusing on layout structure, navigation, and clean design.</p>
+                        <button class="project-btn">View Project</button>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Interactive Web Page</h3>
+                    </div>
+                    <div class="project-body">
+                        <p>A web page experiment where I practice JavaScript by adding buttons, animations, and dynamic elements that respond to user interaction.</p>
+                        <button class="project-btn">View Project</button>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Slingshot Game</h3>
+                    </div>
+                    <div class="project-body">
+                        <p>An interactive canvas-based game where players aim and shoot at moving targets. Built with vanilla JavaScript featuring physics simulation and collision detection.</p>
+                        <button class="project-btn">Play Game</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="contact section">
+        <div class="contact-container">
+            <h2>📞 Get In Touch</h2>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📱 Phone</h3>
+                    <p>0796248886</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>📧 Email</h3>
+                    <p>mpano.carmelo31@ntare-louisenlund.org</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>🏫 School</h3>
+                    <p>Ntare-Louisenlund School</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GAME SECTION ===== -->
+    <section id="game" class="game section">
+        <h2>🎮 Play the Slingshot Game</h2>
+        <canvas id="gameCanvas"></canvas>
+        <div class="game-instructions">
+            <p><strong>How to Play:</strong> Click and drag the red ball to aim, then release to shoot! Hit the moving targets to score points. You have 3 lives!</p>
+        </div>
+    </section>
+
+    <script>
+        // ===== NAVIGATION FUNCTIONALITY =====
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Show selected section
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+
+            // Update active nav link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // ===== FEEDBACK MODAL =====
+        function openFeedback() {
+            document.getElementById('feedbackModal').style.display = 'block';
+        }
+
+        function closeFeedback() {
+            document.getElementById('feedbackModal').style.display = 'none';
+            document.getElementById('feedbackSuccess').style.display = 'none';
+            document.getElementById('feedbackError').style.display = 'none';
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('feedbackForm').style.display = 'flex';
+            document.getElementById('feedbackForm').reset();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('feedbackModal');
+            if (event.target == modal) {
+                closeFeedback();
+            }
+        }
+
+        // ===== FEEDBACK FORM SUBMISSION =====
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('feedbackName').value;
+            const email = document.getElementById('feedbackEmail').value;
+            const message = document.getElementById('feedbackMessage').value;
+
+            // Show loading spinner
+            document.getElementById('feedbackForm').style.display = 'none';
+            document.getElementById('loadingSpinner').style.display = 'block';
+            document.getElementById('feedbackError').style.display = 'none';
+
+            // Send email using Formspree (FREE SERVICE - NO API KEY NEEDED)
+            fetch('https://formspree.io/f/xyzgqwkq', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    message: message,
+                    _subject: `New Feedback from ${name} (${email})`
+                })
+            })
+            .then(response => {
+                document.getElementById('loadingSpinner').style.display = 'none';
+                
+                if (response.ok) {
+                    // Show success message
+                    document.getElementById('feedbackSuccess').style.display = 'block';
+                    
+                    // Close modal after 3 seconds
+                    setTimeout(() => {
+                        closeFeedback();
+                    }, 3000);
+                } else {
+                    throw new Error('Failed to send feedback');
+                }
+            })
+            .catch(error => {
+                document.getElementById('loadingSpinner').style.display = 'none';
+                document.getElementById('feedbackError').style.display = 'block';
+                document.getElementById('feedbackError').textContent = '❌ Error sending feedback. Please try again!';
+                document.getElementById('feedbackForm').style.display = 'flex';
+                console.error('Error:', error);
+            });
+        });
+
+        // ===== AUDIO PLAYER =====
+        const bgMusic = document.getElementById('bgMusic');
+        bgMusic.volume = 0.3;
+
+        document.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+            }
+        });
+
+        // ===== SLINGSHOT GAME =====
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = 800;
+        canvas.height = 500;
+
+        let gameRunning = true;
+        let score = 0;
+        let lives = 3;
+
+        const slingshot = {
+            x: 100,
+            y: canvas.height - 100,
+            width: 40,
+            height: 60,
+            color: '#2ECC71'
+        };
+
+        let ball = {
+            x: slingshot.x + slingshot.width / 2,
+            y: slingshot.y - slingshot.height / 2,
+            radius: 8,
+            vx: 0,
+            vy: 0,
+            color: '#FF6B6B',
+            isDragging: false,
+            dragX: 0,
+            dragY: 0
+        };
+
+        let enemies = [];
+        let enemySpawnTimer = 0;
+
+        function createEnemy() {
+            const enemy = {
+                x: canvas.width - 50,
+                y: Math.random() * (canvas.height - 100) + 50,
+                width: 40,
+                height: 40,
+                vx: -3 - Math.random() * 2,
+                color: '#FF6B6B',
+                health: 1
+            };
+            enemies.push(enemy);
+        }
+
+        function drawSlingshot() {
+            ctx.fillStyle = slingshot.color;
+            ctx.fillRect(slingshot.x, slingshot.y, slingshot.width, slingshot.height);
+            
+            ctx.strokeStyle = slingshot.color;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(slingshot.x + 10, slingshot.y);
+            ctx.lineTo(ball.x, ball.y);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(slingshot.x + slingshot.width - 10, slingshot.y);
+            ctx.lineTo(ball.x, ball.y);
+            ctx.stroke();
+        }
+
+        function drawBall() {
+            ctx.fillStyle = ball.color;
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.strokeStyle = '#C92A2A';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        function drawEnemies() {
+            enemies.forEach(enemy => {
+                ctx.fillStyle = enemy.color;
+                ctx.fillRect(enemy.x, enemy.y, enemy.width, enemy.height);
+                
+                ctx.strokeStyle = '#C92A2A';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(enemy.x, enemy.y, enemy.width, enemy.height);
+            });
+        }
+
+        function drawUI() {
+            ctx.fillStyle = '#1a5f3f';
+            ctx.font = 'bold 20px Arial';
+            ctx.fillText(`Score: ${score}`, 20, 30);
+            ctx.fillText(`Lives: ${lives}`, 20, 60);
+            
+            if (!gameRunning) {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 40px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - 40);
+                ctx.font = '24px Arial';
+                ctx.fillText(`Final Score: ${score}`, canvas.width / 2, canvas.height / 2 + 20);
+                ctx.fillText('Refresh to play again', canvas.width / 2, canvas.height / 2 + 60);
+            }
+        }
+
+        function update() {
+            if (!gameRunning) return;
+            
+            if (!ball.isDragging) {
+                ball.vy += 0.3;
+                ball.x += ball.vx;
+                ball.y += ball.vy;
+                
+                ball.vx *= 0.99;
+                ball.vy *= 0.99;
+            }
+            
+            if (ball.y > canvas.height + 50 || ball.x > canvas.width + 50) {
+                ball.x = slingshot.x + slingshot.width / 2;
+                ball.y = slingshot.y - slingshot.height / 2;
+                ball.vx = 0;
+                ball.vy = 0;
+                lives--;
+                
+                if (lives <= 0) {
+                    gameRunning = false;
+                }
+            }
+            
+            enemies.forEach((enemy, index) => {
+                enemy.x += enemy.vx;
+                
+                if (enemy.x < -50) {
+                    enemies.splice(index, 1);
+                    lives--;
+                    if (lives <= 0) {
+                        gameRunning = false;
+                    }
+                }
+            });
+            
+            enemySpawnTimer++;
+            if (enemySpawnTimer > 60) {
+                createEnemy();
+                enemySpawnTimer = 0;
+            }
+            
+            enemies.forEach((enemy, index) => {
+                const dx = ball.x - (enemy.x + enemy.width / 2);
+                const dy = ball.y - (enemy.y + enemy.height / 2);
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < ball.radius + enemy.width / 2) {
+                    enemies.splice(index, 1);
+                    score += 10;
+                    
+                    ball.vx = -ball.vx * 0.5;
+                    ball.vy = -ball.vy * 0.5;
+                }
+            });
+        }
+
+        function draw() {
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.strokeStyle = '#E0E0E0';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < canvas.width; i += 50) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i, canvas.height);
+                ctx.stroke();
+            }
+            for (let i = 0; i < canvas.height; i += 50) {
+                ctx.beginPath();
+                ctx.moveTo(0, i);
+                ctx.lineTo(canvas.width, i);
+                ctx.stroke();
+            }
+            
+            drawSlingshot();
+            drawBall();
+            drawEnemies();
+            drawUI();
+        }
+
+        function gameLoop() {
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            
+            const dx = mouseX - ball.x;
+            const dy = mouseY - ball.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            if (distance < ball.radius + 20) {
+                ball.isDragging = true;
+                ball.dragX = mouseX;
+                ball.dragY = mouseY;
+            }
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (!ball.isDragging) return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            
+            const dx = mouseX - (slingshot.x + slingshot.width / 2);
+            const dy = mouseY - (slingshot.y - slingshot.height / 2);
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            if (distance < 100) {
+                ball.x = mouseX;
+                ball.y = mouseY;
+            }
+        });
+
+        canvas.addEventListener('mouseup', (e) => {
+            if (!ball.isDragging) return;
+            
+            ball.isDragging = false;
+            
+            const dx = (slingshot.x + slingshot.width / 2) - ball.x;
+            const dy = (slingshot.y - slingshot.height / 2) - ball.y;
+            
+            ball.vx = dx * 0.15;
+            ball.vy = dy * 0.15;
+            
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance < 10) {
+                ball.x = slingshot.x + slingshot.width / 2;
+                ball.y = slingshot.y - slingshot.height / 2;
+                ball.vx = 0;
+                ball.vy = 0;
+            }
+        });
+
+        gameLoop();
+    </script>
+</body>
+</html>
